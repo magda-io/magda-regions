@@ -16,7 +16,7 @@ The region files must be in [Newline-delimited GeoJSON](https://stevage.github.i
 
 ### Config Magda Indexer with Region Files
 
-Users can config Magda's [indexer](https://github.com/magda-io/magda/tree/main/deploy/helm/internal-charts/indexer) module helm chart to load alternative region files. Here is what default region config looks like:
+Users can config Magda's [indexer](https://github.com/magda-io/magda/tree/main/deploy/helm/internal-charts/indexer) module helm chart to load alternative region files. Here is what default region config looks like (MAGDA v8. For v4.1 to v7, see the [v2.0.0 release](https://github.com/magda-io/magda-regions/releases/tag/v2.0.0)):
 
 ```yaml
 indexer:
@@ -88,11 +88,11 @@ indexer:
         nameField: "POA_NAME_2021"
         lv1Id: "1"
         order: 70
-      # Australia Commonwealth electoral boundaries
+      # ABS Commonwealth Electoral Divisions
       ELB:
-        url: "https://github.com/magda-io/magda-regions/releases/download/v2.0.0/ELB_2021.ndjson"
-        idField: "Elect_div"
-        nameField: "Elect_div"
+        url: "https://github.com/magda-io/magda-regions/releases/download/v2.1.0/CED_2021.ndjson"
+        idField: "CED_NAME_2021"
+        nameField: "CED_NAME_2021"
         lv1Id: "1"
         order: 80
       # Australia State and Territory
@@ -151,6 +151,8 @@ Those information will be used by frontend for render region boundaries in a map
 
 The JSON version of mapping file can be located [here](./regionMapping.json).
 
+From v8, MAGDA serves the tiles itself with [magda-region-tiles](https://github.com/magda-io/magda-region-tiles), so `server` can be a path on the deployment's own origin. `attribution` is the credit (HTML) that the region map shows for the boundaries. For v4.1 to v7, see the mapping in the [v2.0.0 release](https://github.com/magda-io/magda-regions/releases/tag/v2.0.0).
+
 To config Magda's search api to use alternative region mapping, here is an example:
 
 ```yaml
@@ -160,7 +162,7 @@ search-api:
       regionWmsMap:
         STE:
           layerName: STE_2021
-          server: https://tiles.magda.io/STE_2021/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/STE_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -174,6 +176,7 @@ search-api:
             - ste_code
             - ste
           description: States and Territories 2021
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.74
@@ -181,7 +184,7 @@ search-api:
             - -9.14
         SA1:
           layerName: SA1_2021
-          server: https://tiles.magda.io/SA1_2021/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/SA1_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -196,6 +199,7 @@ search-api:
             - sa1
             - sa1_code
           description: Statistical Area Level 1 2021 (ABS)
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.75
@@ -203,7 +207,7 @@ search-api:
             - -9.14
         SA2:
           layerName: SA2_2021
-          server: https://tiles.magda.io/SA2_2021/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/SA2_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -218,6 +222,7 @@ search-api:
             - sa2
             - sa2_code
           description: Statistical Area Level 2 2021 by code (ABS)
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.75
@@ -225,7 +230,7 @@ search-api:
             - -9.14
         SA3:
           layerName: SA3_2021
-          server: https://tiles.magda.io/SA3_2021/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/SA3_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -240,6 +245,7 @@ search-api:
             - sa3
             - sa3_code
           description: Statistical Area Level 3 2021 by code (ABS)
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.75
@@ -247,7 +253,7 @@ search-api:
             - -9.14
         SA4:
           layerName: SA4_2021
-          server: https://tiles.magda.io/SA4_2021/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/SA4_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -262,6 +268,7 @@ search-api:
             - sa4
             - sa4_code
           description: Statistical Area Level 4 2021 by code (ABS)
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.75
@@ -269,7 +276,7 @@ search-api:
             - -9.14
         LGA:
           layerName: LGA_2023
-          server: https://tiles.magda.io/LGA_2023/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/LGA_2023/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -283,34 +290,36 @@ search-api:
             - lga_code
             - lga
           description: Local Government Areas 2023
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.74
             - 168
             - -9.14
         ELB:
-          layerName: ELB_2021
-          server: https://tiles.magda.io/ELB_2021/{z}/{x}/{y}.pbf
+          layerName: CED_2021
+          server: /api/v0/region-tiles/CED_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
           serverMaxZoom: 28
-          regionIdsFile: build/TerriaJS/data/regionids/region_map-ELB_NAME_2021.json
+          regionIdsFile: build/TerriaJS/data/regionids/region_map-CED_NAME_2021.json
           uniqueIdProp: FID
-          regionProp: Elect_div
-          nameProp: Elect_div
+          regionProp: CED_NAME_2021
+          nameProp: CED_NAME_2021
           aliases:
             - com_elb_name_2021
             - com_elb_name
-          description: Commonwealth Electoral Divisions as at 2 August 2021 (AEC)
+          description: Commonwealth Electoral Divisions 2021 (ABS)
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
-            - -43.73
+            - -43.75
             - 168
-            - -9.1
+            - -9.14
         POA:
           layerName: POA_2021
-          server: https://tiles.magda.io/POA_2021/{z}/{x}/{y}.pbf
+          server: /api/v0/region-tiles/POA_2021/{z}/{x}/{y}
           serverType: MVT
           serverMaxNativeZoom: 12
           serverMinZoom: 0
@@ -326,6 +335,7 @@ search-api:
             - postcode_2021
             - postcode
           description: Postal Areas 2021 (ABS)
+          attribution: 'Boundaries &copy; <a href="https://github.com/magda-io/magda-region-tiles/blob/main/DATA_LICENSES.md">ABS</a>'
           bbox:
             - 96.81
             - -43.74
@@ -354,10 +364,20 @@ For production deployment, you might want to host those region files yourself in
 - You can find all region files (in different formats) from generated `geojson` folder.
   - files with name pattern `[region type]-fid.nd.json` are the ones we need.
 
+`CED_2021.ndjson` was made with the same steps by the [script in magda-region-tiles](https://github.com/magda-io/magda-region-tiles#generating-a-layer), which pins the GDAL and Tippecanoe versions.
+
 > Please note: the process also generates MVT (Mapbox Vector Tiles) that can be found from `mbtiles` folder.
 
 > The region mapping file generated can be located from `regionMapping/regionMapping.json`. 
 > Before use the region mapping file, you might want to change the server domain name in the region mapping file if you plan to host the tiles on your own infrastructure.
+
+### Data source and changes
+
+The 2021 and 2023 region files are made from the [ASGS Edition 3 digital boundary files](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files), © Commonwealth of Australia (Australian Bureau of Statistics), licensed under [CC BY 4.0][cc-by]. The boundaries were converted to WGS 84 GeoJSON and a `FID` property was added. If you share the files, credit the ABS, link to the licence and mention these changes.
+
+`CED_2021.ndjson` holds the ABS's approximation of the Commonwealth electoral divisions, for statistical use only.
+
+> **`ELB_2021.ndjson` in release v2.0.0 is different.** It's made from the Australian Electoral Commission's boundaries and isn't covered by the licence below: the [AEC's licence](https://www.aec.gov.au/Electorates/gis/licence.htm) applies. `CED_2021.ndjson` replaces it.
 
 ### License
 
